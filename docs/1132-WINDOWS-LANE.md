@@ -55,6 +55,7 @@ not grant an exemption.
 | L-21 | directive | Harden workflows: SHA-pinned actions, minimal permissions, signing separation | GitHub Actions/provenance | P1 | — | third-party actions pinned to full SHAs; no secrets to untrusted PR code | workflow diff + run readback | **Backlog** | *needs issue* |
 | L-22 | audit | `TEMP`/suffixed profile contract in `profile-safety.js` and `ui-state.js` | Setup/removal | P2 | — | contract documented; `C:\Users\TEMP*` never deleted | existing smoke tests | **Carried — reconciled from closed #160** | see `profile-safety.js` |
 | L-23 | directive | Website/release alignment across site, README, Releases, installer, About, updater | Website/documentation | P2 | L-10, L-17 | all surfaces agree; unsigned status stated honestly until signing is real | surface audit | **Backlog** | *needs issue* |
+| L-25 | audit | `AGENTS.md` claimed design-system is **not** a submodule and told agents not to re-add it — while it IS one, pinned at `7f3ddaf`, and the `brand-assets` required check runs `design-system/scripts/brand-assets.sh` | Website/documentation | P1 | — | the instruction matches reality; canonical PNGs and the guard are NOT vendored into this repo's root | preflight exit codes from the repo root | **Fixed** in this branch | — |
 | L-24 | directive | Test matrix: Win10/11 x64, ARM64, clean/upgrade/uninstall, Zoom present/absent, offline, non-admin | Accessibility/testing | P2 | L-15, L-16 | matrix executed on Windows | CI matrix run | **Blocked — needs a Windows host** | *needs issue* |
 
 ### Duplicates and supersession

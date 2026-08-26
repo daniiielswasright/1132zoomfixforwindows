@@ -5,7 +5,8 @@
 - For any design matter — colors, typography, spacing, components, icons, visual patterns — consult that repository first and follow its tokens/components.
 - Do not invent new visual patterns, colors, or component styles that diverge from it.
 - If it lacks guidance for a needed case, ask the user before improvising rather than guessing.
-- It is **not** a git submodule of this repository. It used to be, pointing at a commit that no longer exists after the design-system history was rewritten, which broke every `git clone --recurse-submodules` — including Dependabot's, which aborted before reading a manifest and so could not open a PR for three open security advisories. Clone it separately if you need it; do not re-add it as a submodule.
+- It **is** a git submodule of this repository, pinned at `7f3ddaf402f1456b10911264886719de62776b83`, and the `brand-assets` required check depends on it: `.github/workflows/brand.yml` checks out with `submodules: true` and runs `design-system/scripts/brand-assets.sh`. Do not remove it and do not vendor a second copy of the guard or of the canonical PNGs into this repository's root — `design-system` owns the canonical sources and the guard implementation; `.brand-assets.tsv` maps its exports to the assets this repo ships.
+- This bullet previously said the opposite. It was written when the submodule pointed at a commit that no longer existed after the design-system history was rewritten, which broke every `git clone --recurse-submodules` — including Dependabot's, which aborted before reading a manifest and so could not open a PR for three open security advisories. That pin was repaired; the instruction was not, so it survived as a standing instruction to delete the very thing a required check runs. Re-pin it if it breaks again; do not un-submodule it.
 
 ## Instructions
 
