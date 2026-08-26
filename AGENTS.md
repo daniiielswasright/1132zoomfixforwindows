@@ -24,3 +24,29 @@ Stop: "stop caveman" or "normal mode"
 Auto-Clarity: drop caveman for security warnings, irreversible actions, user confused. Resume after.
 
 Boundaries: code/commits/PRs written normal.
+
+## Required-check policy (durable)
+
+> A pre-existing failure in any required test, build, lint, type-check,
+> security, packaging, installer, deployment, or release check remains a
+> blocker. Reproducing the failure on a clean default branch establishes
+> provenance only; it does not make the failure out of scope and does not
+> permit completion or merge.
+
+- Fix failures encountered in a required verification lane.
+- Never waive a failure merely because it predates the current branch.
+- Never skip, disable, quarantine, suppress, or weaken a required check.
+- Never lower a coverage, security, lint, or quality threshold to obtain green.
+- Never remove or relax an assertion to make a defect disappear.
+- Add a regression test for every fixed defect.
+- Rerun the complete required suite from the exact final commit.
+- If a genuinely external dependency prevents resolution, leave the lane
+  blocked and report the evidence. Do not call the work complete.
+- "Works on my machine" is not proof.
+- A clean-main reproduction means "repository defect confirmed", not
+  "out of scope".
+
+Worked example: the `dialog MSI path accepted` failure reproduced on a clean
+`main`, which proved it was a real cross-platform defect in
+`isSafeUserSelectedPath` — not a reason to skip it. See the Unreleased
+CHANGELOG entry and `docs/1132-WINDOWS-LANE.md`.
